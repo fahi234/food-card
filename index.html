@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sad Food Cart · Fresh street food</title>
+  <!-- Tailwind CSS via CDN + basic config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    /* subtle cart animation for menu items */
+    .menu-card:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+    /* mobile menu transition */
+    #mobileMenu { transition: transform 0.3s ease-in-out; }
+  </style>
+</head>
+<body class="bg-orange-50 text-gray-800 font-sans antialiased">
+
+  <!-- ========== MOBILE MENU (hidden by default) ========== -->
+  <div id="mobileMenu" class="fixed top-0 right-0 w-64 h-full bg-white shadow-2xl z-50 transform translate-x-full lg:hidden">
+    <div class="flex justify-end p-5">
+      <button id="closeMenu" class="text-3xl"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="flex flex-col items-center gap-6 mt-6 text-lg font-medium">
+      <a href="#hero" class="mobile-link hover:text-orange-600">Home</a>
+      <a href="#about" class="mobile-link hover:text-orange-600">About</a>
+      <a href="#menu" class="mobile-link hover:text-orange-600">Menu</a>
+      <a href="#gallery" class="mobile-link hover:text-orange-600">Gallery</a>
+      <a href="#location" class="mobile-link hover:text-orange-600">Location</a>
+      <a href="#contact" class="mobile-link hover:text-orange-600">Order</a>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR (desktop + mobile hamburger) ========== -->
+  <nav class="bg-white shadow-md sticky top-0 z-40 border-b border-orange-100">
+    <div class="container mx-auto px-5 py-4 flex justify-between items-center">
+      <!-- logo / cart name -->
+      <span class="text-3xl font-bold text-orange-700 drop-shadow-sm"><i class="fas fa-utensils mr-2 text-orange-500"></i>Sad Food Cart</span>
+      
+      <!-- desktop menu -->
+      <div class="hidden lg:flex space-x-8 font-semibold text-gray-700">
+        <a href="#hero" class="hover:text-orange-600">Home</a>
+        <a href="#about" class="hover:text-orange-600">About</a>
+        <a href="#menu" class="hover:text-orange-600">Menu</a>
+        <a href="#gallery" class="hover:text-orange-600">Gallery</a>
+        <a href="#location" class="hover:text-orange-600">Location</a>
+        <a href="#contact" class="hover:text-orange-600">Order</a>
+      </div>
+
+      <!-- hamburger (mobile) -->
+      <button id="menuBtn" class="block lg:hidden text-3xl text-orange-700">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+
+    <!-- 1️⃣ HERO / HEADER SECTION -->
+    <section id="hero" class="relative bg-gradient-to-br from-orange-100 via-yellow-50 to-orange-100 py-16 md:py-24 overflow-hidden">
+      <div class="container mx-auto px-5 flex flex-col md:flex-row items-center gap-10">
+        <!-- left text -->
+        <div class="flex-1 text-center md:text-left">
+          <h1 class="text-5xl md:text-6xl font-black text-orange-800 mb-3">Sad Food Cart</h1>
+          <p class="text-2xl md:text-3xl text-orange-700 font-medium mb-6">Fresh street food every day</p>
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+            <a href="#menu" class="bg-orange-600 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg hover:bg-orange-700 transition"><i class="fas fa-utensils mr-2"></i>View Menu</a>
+            <a href="#contact" class="bg-white text-orange-700 border-2 border-orange-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-orange-100 transition"><i class="fas fa-shopping-bag mr-2"></i>Order Now</a>
+          </div>
+        </div>
+        <!-- right food image (burger/momo) -->
+        <div class="flex-1 flex justify-center">
+          <div class="relative w-72 h-72 md:w-96 md:h-96">
+            <!-- double image: burger + momo using absolute for fun -->
+            <div class="absolute top-0 left-0 w-48 h-48 bg-orange-200 rounded-full flex items-center justify-center text-7xl shadow-xl border-4 border-white rotate-6 z-10">🍔</div>
+            <div class="absolute bottom-0 right-0 w-48 h-48 bg-yellow-200 rounded-full flex items-center justify-center text-7xl shadow-xl border-4 border-white -rotate-6">🥟</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2️⃣ ABOUT SECTION -->
+    <section id="about" class="py-20 bg-white">
+      <div class="container mx-auto px-5 max-w-4xl text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-orange-800 mb-8">🥘 About our cart</h2>
+        <div class="bg-orange-50 p-10 rounded-3xl shadow-md border border-orange-200">
+          <p class="text-xl md:text-2xl text-gray-700 leading-relaxed">
+            <span class="font-bold text-orange-700">Sad Food Cart</span> is run by a small family in Khulna. We serve fresh, hygienic street food 
+            made with love — from sizzling burgers to steamy momos. Affordable prices, big smiles!
+          </p>
+          <p class="text-lg text-orange-600 mt-6 italic">“Sad Food Cart provides fresh and tasty street food like burgers and momo at affordable prices.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3️⃣ MENU SECTION (most important) 🍔 -->
+    <section id="menu" class="py-20 bg-orange-100">
+      <div class="container mx-auto px-5">
+        <h2 class="text-4xl md:text-5xl font-bold text-center text-orange-800 mb-6">📜 Our Menu</h2>
+        <p class="text-center text-gray-600 mb-16">Freshly made · always hot</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          
+          <!-- Burger card -->
+          <div class="menu-card bg-white rounded-3xl p-6 shadow-lg transition duration-300 border border-orange-200 flex flex-col items-center">
+            <div class="w-32 h-32 bg-orange-200 rounded-full flex items-center justify-center text-6xl mb-4 shadow-inner">🍔</div>
+            <h3 class="text-3xl font-bold text-gray-800">Burger</h3>
+            <p class="text-2xl font-semibold text-orange-600 mt-2">150 Tk</p>
+            <span class="bg-orange-100 px-4 py-1 rounded-full text-sm mt-3">chicken/veg</span>
+          </div>
+
+          <!-- Package (special) -->
+          <div class="menu-card bg-white rounded-3xl p-6 shadow-lg transition duration-300 border border-orange-200 flex flex-col items-center">
+            <div class="w-32 h-32 bg-yellow-100 rounded-full flex items-center justify-center text-6xl mb-4 shadow-inner">🌭</div>
+            <h3 class="text-3xl font-bold text-gray-800">Package</h3>
+            <p class="text-2xl font-semibold text-orange-600 mt-2">100 Tk</p>
+            <span class="bg-orange-100 px-4 py-1 rounded-full text-sm mt-3">snack box</span>
+          </div>
+
+          <!-- Momo card -->
+          <div class="menu-card bg-white rounded-3xl p-6 shadow-lg transition duration-300 border border-orange-200 flex flex-col items-center">
+            <div class="w-32 h-32 bg-orange-200 rounded-full flex items-center justify-center text-6xl mb-4 shadow-inner">🥟</div>
+            <h3 class="text-3xl font-bold text-gray-800">Momo</h3>
+            <p class="text-2xl font-semibold text-orange-600 mt-2">70 Tk</p>
+            <span class="bg-orange-100 px-4 py-1 rounded-full text-sm mt-3">8 pcs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4️⃣ GALLERY SECTION (optional) 📷 -->
+    <section id="gallery" class="py-20 bg-white">
+      <div class="container mx-auto px-5">
+        <h2 class="text-4xl md:text-5xl font-bold text-center text-orange-800 mb-14">📸 Food Gallery</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div class="bg-orange-100 rounded-3xl p-4 aspect-square flex items-center justify-center text-8xl shadow-md border-2 border-orange-200">🍔</div>
+          <div class="bg-orange-100 rounded-3xl p-4 aspect-square flex items-center justify-center text-8xl shadow-md border-2 border-orange-200">🥟</div>
+          <div class="bg-orange-100 rounded-3xl p-4 aspect-square flex items-center justify-center text-8xl shadow-md border-2 border-orange-200">🌭</div>
+          <div class="bg-orange-100 rounded-3xl p-4 aspect-square flex items-center justify-center text-8xl shadow-md border-2 border-orange-200">🍟</div>
+          <div class="bg-orange-100 rounded-3xl p-4 aspect-square flex items-center justify-center text-8xl shadow-md border-2 border-orange-200">🥤</div>
+          <div class="bg-orange-100 rounded-3xl p-4 aspect-square flex items-center justify-center text-8xl shadow-md border-2 border-orange-200">🛒</div>
+        </div>
+        <p class="text-center text-gray-500 mt-6">(real photos coming soon 😋)</p>
+      </div>
+    </section>
+
+    <!-- 5️⃣ LOCATION SECTION 📍 -->
+    <section id="location" class="py-20 bg-orange-100">
+      <div class="container mx-auto px-5 text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-orange-800 mb-6">📍 Find us</h2>
+        <p class="text-2xl text-gray-700 mb-4"><i class="fas fa-map-pin text-orange-600 mr-2"></i>Khulna street food area, opposite town hall</p>
+        <p class="text-lg text-gray-600 mb-8">(beside the big banyan tree)</p>
+        <!-- google map placeholder (iframe optional) -->
+        <div class="max-w-3xl mx-auto bg-gray-300 h-72 rounded-3xl shadow-lg flex items-center justify-center text-gray-700 border-4 border-white">
+          <div class="text-center">
+            <i class="fas fa-map text-6xl text-orange-800 mb-3"></i>
+            <p class="text-xl font-medium">🗺️ Google Map will be embedded here</p>
+            <p class="text-sm mt-2">Khulna, Bangladesh</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6️⃣ ORDER / CONTACT SECTION 📞 -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="container mx-auto px-5 max-w-4xl">
+        <h2 class="text-4xl md:text-5xl font-bold text-center text-orange-800 mb-14">🍜 Order or Contact</h2>
+        <div class="flex flex-col lg:flex-row gap-10 bg-orange-50 p-8 md:p-12 rounded-3xl shadow-lg border border-orange-200">
+
+          <!-- left side: phone & whatsapp button -->
+          <div class="lg:w-1/2 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+              <p class="text-2xl font-semibold text-gray-800"><i class="fas fa-phone-alt text-orange-600 mr-3"></i> 01XXXXXXXXX</p>
+              <p class="text-gray-500 mt-2">(call or SMS, 10am-10pm)</p>
+            </div>
+            <a href="#" class="flex items-center justify-center bg-green-500 text-white text-xl font-semibold py-5 px-6 rounded-full shadow-md hover:bg-green-600 transition gap-3">
+              <i class="fab fa-whatsapp text-3xl"></i> WhatsApp Order
+            </a>
+            <p class="text-gray-600 mt-4">💬 Tap to start ordering via WhatsApp</p>
+          </div>
+
+          <!-- right side: order form (js) -->
+          <div class="lg:w-1/2">
+            <form id="orderForm" class="space-y-5">
+              <h3 class="text-2xl font-bold text-orange-800">📝 Quick order</h3>
+              <input type="text" placeholder="Your name" id="orderName" class="w-full p-4 border border-orange-200 rounded-2xl focus:ring-2 focus:ring-orange-400 outline-none bg-white" required>
+              <input type="tel" placeholder="Phone number" id="orderPhone" class="w-full p-4 border border-orange-200 rounded-2xl focus:ring-2 focus:ring-orange-400 outline-none bg-white" required>
+              <select id="orderItem" class="w-full p-4 border border-orange-200 rounded-2xl bg-white">
+                <option>Burger (150 Tk)</option>
+                <option>Package (100 Tk)</option>
+                <option>Momo (70 Tk)</option>
+              </select>
+              <button type="submit" class="w-full bg-orange-600 text-white py-4 text-lg font-bold rounded-2xl hover:bg-orange-700 transition shadow-md"><i class="fas fa-paper-plane mr-2"></i>Place order (demo)</button>
+              <p class="text-sm text-gray-500">demo — you'll get a summary alert</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7️⃣ FOOTER SECTION -->
+  <footer class="bg-orange-900 text-orange-200 py-10">
+    <div class="container mx-auto px-5 flex flex-col md:flex-row justify-between items-center gap-5">
+      <div class="text-center md:text-left">
+        <p class="text-2xl font-bold text-white">Sad Food Cart</p>
+        <p class="text-sm mt-1">© 2026 Sad Food Cart · All rights reserved</p>
+      </div>
+      <div class="flex gap-6 text-2xl">
+        <a href="#" class="hover:text-white"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <div class="text-sm">
+        <i class="fas fa-phone-alt mr-1"></i> 01XXXXXXXXX
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT (mobile menu + order form alert) ========== -->
+  <script>
+    (function() {
+      // ---------- mobile menu toggle ----------
+      const menuBtn = document.getElementById('menuBtn');
+      const closeBtn = document.getElementById('closeMenu');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      if (menuBtn && closeBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.remove('translate-x-full');
+        });
+        closeBtn.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full');
+        });
+        // close after clicking any mobile link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+          });
+        });
+      }
+
+      // ---------- order form alert (js interaction) ----------
+      const orderForm = document.getElementById('orderForm');
+      if (orderForm) {
+        orderForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('orderName').value.trim();
+          const phone = document.getElementById('orderPhone').value.trim();
+          const item = document.getElementById('orderItem').value;
+
+          if (name && phone) {
+            alert(`🍽️ Thanks ${name}! Your order for ${item} has been received (demo). We'll call you soon.`);
+            orderForm.reset();  // clear fields (optional)
+          } else {
+            alert('Please fill out your name and phone number.');
+          }
+        });
+      }
+
+      // extra: log for "beksen oo js"
+      console.log('Sad Food Cart — fresh street food 🥟🍔');
+    })();
+  </script>
+
+  <!-- ensure mobile menu hidden on large screens via inline style (already using transform) -->
+  <style>
+    /* ensure body doesn't scroll when menu open (optional, we skip to keep simple) */
+    @media (min-width: 1024px) { #mobileMenu { display: none; } }
+  </style>
+</body>
+</html>
